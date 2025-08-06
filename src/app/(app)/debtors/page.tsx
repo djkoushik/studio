@@ -86,8 +86,8 @@ export default function DebtorsPage() {
               <TableRow>
                 <TableHead>Name</TableHead>
                 <TableHead>Email</TableHead>
-                <TableHead>Phone</TableHead>
                 <TableHead>Area</TableHead>
+                <TableHead className="text-right">Debt Amount</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -99,8 +99,8 @@ export default function DebtorsPage() {
                   <TableRow key={debtor.id}>
                     <TableCell className="font-medium">{debtor.name}</TableCell>
                     <TableCell>{debtor.email}</TableCell>
-                    <TableCell>{debtor.phone}</TableCell>
                     <TableCell>{debtor.area}</TableCell>
+                    <TableCell className="text-right">${debtor.debtAmount.toFixed(2)}</TableCell>
                     <TableCell>
                       <AlertDialog>
                         <DropdownMenu>

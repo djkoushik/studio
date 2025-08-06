@@ -4,6 +4,11 @@ export type Debtor = {
   email: string;
   phone: string;
   area: string;
+  gender: 'Male' | 'Female' | 'Other';
+  debtAmount: number;
+  dailyPay: number;
+  startDate: Date;
+  endDate: Date;
 };
 
 export type Payment = {
