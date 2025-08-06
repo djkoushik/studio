@@ -41,12 +41,17 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 
 export default function DebtorsPage() {
   const [debtors, setDebtors] = React.useState<Debtor[]>(mockDebtors);
   const [filter, setFilter] = React.useState('');
+  const [areaFilter, setAreaFilter] = React.useState('all');
   const { toast } = useToast();
+  
+  const areas = React.useMemo(() => [...new Set(mockDebtors.map(d => d.area))], []);
   
   const handleDelete = (id: string) => {
     // In a real app, you'd also want to delete associated payments.
@@ -55,9 +60,13 @@ export default function DebtorsPage() {
   }
 
   const filteredDebtors = debtors.filter(
-    (debtor) =>
-      debtor.name.toLowerCase().includes(filter.toLowerCase()) ||
-      debtor.area.toLowerCase().includes(filter.toLowerCase())
+    (debtor) => {
+      const nameOrAreaMatch = debtor.name.toLowerCase().includes(filter.toLowerCase()) ||
+                              debtor.area.toLowerCase().includes(filter.toLowerCase());
+      const areaMatch = areaFilter === 'all' || debtor.area === areaFilter;
+      
+      return nameOrAreaMatch && areaMatch;
+    }
   );
 
   return (
@@ -73,13 +82,26 @@ export default function DebtorsPage() {
           <CardDescription>A list of all debtors in the system. You can add a new one from the sidebar.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="mb-4">
-            <Input
-              placeholder="Filter by name or area..."
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              className="max-w-sm"
-            />
+          <div className="mb-4 flex gap-4">
+            <div className="flex-1">
+              <Label htmlFor="filter-input">Filter by name</Label>
+              <Input
+                id="filter-input"
+                placeholder="Filter by name..."
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+              />
+            </div>
+            <div className="w-1/4">
+              <Label htmlFor="area-filter">Area</Label>
+               <Select value={areaFilter} onValueChange={setAreaFilter}>
+                <SelectTrigger id="area-filter"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Areas</SelectItem>
+                  {areas.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
           <Table>
             <TableHeader>
