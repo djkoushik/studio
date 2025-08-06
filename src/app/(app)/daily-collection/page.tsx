@@ -32,6 +32,7 @@ type DailyCollectionState = {
 
 export default function DailyCollectionPage() {
   const [areaFilter, setAreaFilter] = React.useState('all');
+  const [namePhoneFilter, setNamePhoneFilter] = React.useState('');
   const [dailyCollections, setDailyCollections] = React.useState<DailyCollectionState>({});
   const { toast } = useToast();
 
@@ -78,8 +79,13 @@ export default function DailyCollectionPage() {
   };
   
   const filteredDebtors = React.useMemo(() => {
-    return mockDebtors.filter(d => areaFilter === 'all' || d.area === areaFilter);
-  }, [areaFilter]);
+    return mockDebtors.filter(d => {
+        const byArea = areaFilter === 'all' || d.area === areaFilter;
+        const byNamePhone = d.name.toLowerCase().includes(namePhoneFilter.toLowerCase()) || 
+                            d.phone.includes(namePhoneFilter);
+        return byArea && byNamePhone;
+    });
+  }, [areaFilter, namePhoneFilter]);
 
   const debtorData = React.useMemo(() => {
     const yesterday = subDays(new Date(), 1);
@@ -113,16 +119,27 @@ export default function DailyCollectionPage() {
           <CardTitle>Filter Debtors</CardTitle>
         </CardHeader>
         <CardContent>
-           <div className="w-full sm:w-1/4">
-              <Label htmlFor="area-filter">Area</Label>
-               <Select value={areaFilter} onValueChange={setAreaFilter}>
-                <SelectTrigger id="area-filter"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Areas</SelectItem>
-                  {areas.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </div>
+           <div className="flex flex-col sm:flex-row gap-4">
+              <div className="w-full sm:w-1/4">
+                  <Label htmlFor="area-filter">Area</Label>
+                  <Select value={areaFilter} onValueChange={setAreaFilter}>
+                    <SelectTrigger id="area-filter"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Areas</SelectItem>
+                      {areas.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+              </div>
+              <div className="w-full sm:w-1/2">
+                <Label htmlFor="name-phone-filter">Filter by Name or Phone</Label>
+                <Input
+                  id="name-phone-filter"
+                  placeholder="Search by name or phone..."
+                  value={namePhoneFilter}
+                  onChange={(e) => setNamePhoneFilter(e.target.value)}
+                />
+              </div>
+           </div>
         </CardContent>
       </Card>
 
@@ -166,7 +183,7 @@ export default function DailyCollectionPage() {
               ) : (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center">
-                    No debtors found for the selected area.
+                    No debtors found for the selected filters.
                   </TableCell>
                 </TableRow>
               )}
