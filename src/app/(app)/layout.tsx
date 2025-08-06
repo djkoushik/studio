@@ -12,6 +12,7 @@ import {
   Users,
   PanelLeft,
   UserPlus,
+  ClipboardList,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -43,6 +44,7 @@ const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/debtors', icon: Users, label: 'Debtors' },
   { href: '/debtors/add', icon: UserPlus, label: 'Add Debtor' },
+  { href: '/daily-collection', icon: ClipboardList, label: 'Daily Collection' },
 ];
 
 function AppSidebar() {
