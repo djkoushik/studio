@@ -1,7 +1,9 @@
+
 'use client';
 
 import * as React from 'react';
-import { PlusCircle, MoreHorizontal, Edit, Trash2 } from 'lucide-react';
+import Link from 'next/link';
+import { MoreHorizontal, Edit, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -18,15 +20,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-  DialogClose,
-} from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,69 +41,18 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { z } from "zod";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 
-
-const debtorSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email."),
-  phone: z.string().min(10, "Please enter a valid phone number."),
-  area: z.string().min(2, "Area must be at least 2 characters."),
-});
-
-type DebtorFormValues = z.infer<typeof debtorSchema>;
 
 export default function DebtorsPage() {
   const [debtors, setDebtors] = React.useState<Debtor[]>(mockDebtors);
   const [filter, setFilter] = React.useState('');
-  const [isDialogOpen, setIsDialogOpen] = React.useState(false);
-  const [editingDebtor, setEditingDebtor] = React.useState<Debtor | null>(null);
   const { toast } = useToast();
-
-  const form = useForm<DebtorFormValues>({
-    resolver: zodResolver(debtorSchema),
-  });
-
-  React.useEffect(() => {
-    if (editingDebtor) {
-      form.reset(editingDebtor);
-    } else {
-      form.reset({ name: '', email: '', phone: '', area: '' });
-    }
-  }, [editingDebtor, form]);
-
-  const handleAddClick = () => {
-    setEditingDebtor(null);
-    setIsDialogOpen(true);
-  };
-
-  const handleEditClick = (debtor: Debtor) => {
-    setEditingDebtor(debtor);
-    setIsDialogOpen(true);
-  };
   
   const handleDelete = (id: string) => {
+    // In a real app, you'd also want to delete associated payments.
     setDebtors(debtors.filter(d => d.id !== id));
     toast({ title: 'Success', description: 'Debtor profile deleted.' });
   }
-
-  const onSubmit = (values: DebtorFormValues) => {
-    if (editingDebtor) {
-      // Update existing debtor
-      setDebtors(debtors.map(d => d.id === editingDebtor.id ? { ...d, ...values } : d));
-      toast({ title: 'Success', description: 'Debtor profile updated.' });
-    } else {
-      // Add new debtor
-      const newDebtor: Debtor = { id: `${debtors.length + 1}`, ...values };
-      setDebtors([newDebtor, ...debtors]);
-      toast({ title: 'Success', description: 'New debtor added.' });
-    }
-    setIsDialogOpen(false);
-    setEditingDebtor(null);
-  };
 
   const filteredDebtors = debtors.filter(
     (debtor) =>
@@ -122,46 +64,13 @@ export default function DebtorsPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Debtor Management</h1>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={handleAddClick}>
-              <PlusCircle className="mr-2 h-4 w-4" /> Add Debtor
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-[425px]">
-            <DialogHeader>
-              <DialogTitle>{editingDebtor ? 'Edit Debtor' : 'Add New Debtor'}</DialogTitle>
-            </DialogHeader>
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField control={form.control} name="name" render={({ field }) => (
-                  <FormItem><FormLabel>Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="email" render={({ field }) => (
-                  <FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="phone" render={({ field }) => (
-                  <FormItem><FormLabel>Phone</FormLabel><FormControl><Input type="tel" {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="area" render={({ field }) => (
-                  <FormItem><FormLabel>Area</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <DialogFooter>
-                  <DialogClose asChild>
-                      <Button type="button" variant="secondary" onClick={() => setIsDialogOpen(false)}>Cancel</Button>
-                  </DialogClose>
-                  <Button type="submit">Save</Button>
-                </DialogFooter>
-              </form>
-            </Form>
-          </DialogContent>
-        </Dialog>
+        {/* "Add Debtor" button is now in the sidebar */}
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>Debtor Profiles</CardTitle>
-          <CardDescription>A list of all debtors in the system.</CardDescription>
+          <CardDescription>A list of all debtors in the system. You can add a new one from the sidebar.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="mb-4">
@@ -202,8 +111,10 @@ export default function DebtorsPage() {
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
-                            <DropdownMenuItem onClick={() => handleEditClick(debtor)}>
-                              <Edit className="mr-2 h-4 w-4" /> Edit
+                            <DropdownMenuItem asChild>
+                               <Link href={`/debtors`}>
+                                <Edit className="mr-2 h-4 w-4" /> Edit
+                               </Link>
                             </DropdownMenuItem>
                             <AlertDialogTrigger asChild>
                               <DropdownMenuItem className="text-destructive focus:text-destructive focus:bg-destructive/10">

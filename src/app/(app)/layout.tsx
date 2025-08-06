@@ -11,6 +11,7 @@ import {
   Settings,
   Users,
   PanelLeft,
+  UserPlus,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -41,6 +42,7 @@ import {
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/debtors', icon: Users, label: 'Debtors' },
+  { href: '/debtors/add', icon: UserPlus, label: 'Add Debtor' },
 ];
 
 function AppSidebar() {
