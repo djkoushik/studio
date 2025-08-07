@@ -186,10 +186,10 @@ export default function DailyCollectionPage() {
                       <TableCell>{debtor.area}</TableCell>
                       <TableCell>{format(debtor.startDate, 'PP')}</TableCell>
                       <TableCell>{debtor.loanDays}</TableCell>
-                      <TableCell className="text-right">${debtor.debtAmount.toFixed(2)}</TableCell>
-                      <TableCell className="text-right">${debtor.balance.toFixed(2)}</TableCell>
+                      <TableCell className="text-right">₹{debtor.debtAmount.toFixed(2)}</TableCell>
+                      <TableCell className="text-right">₹{debtor.balance.toFixed(2)}</TableCell>
                        {debtor.previousPayments.map(p => (
-                         <TableCell key={p.date.toISOString()} className="text-right">${p.amount.toFixed(2)}</TableCell>
+                         <TableCell key={p.date.toISOString()} className="text-right">₹{p.amount.toFixed(2)}</TableCell>
                       ))}
                       <TableCell className="text-right">
                          <Input

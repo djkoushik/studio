@@ -269,7 +269,7 @@ export default function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${summaryStats.totalLoaned.toLocaleString()}</div>
+            <div className="text-2xl font-bold">₹{summaryStats.totalLoaned.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">Total amount given as loans</p>
           </CardContent>
         </Card>
@@ -279,7 +279,7 @@ export default function DashboardPage() {
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${summaryStats.totalCollected.toLocaleString()}</div>
+            <div className="text-2xl font-bold">₹{summaryStats.totalCollected.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">Total amount collected from debtors</p>
           </CardContent>
         </Card>
@@ -289,7 +289,7 @@ export default function DashboardPage() {
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${summaryStats.totalBalance.toLocaleString()}</div>
+            <div className="text-2xl font-bold">₹{summaryStats.totalBalance.toLocaleString()}</div>
              <p className="text-xs text-muted-foreground">Remaining amount to be collected</p>
           </CardContent>
         </Card>
@@ -317,7 +317,7 @@ export default function DashboardPage() {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="area" />
                   <YAxis />
-                  <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
+                  <Tooltip formatter={(value) => `₹${value.toLocaleString()}`} />
                   <Legend />
                   <Bar dataKey="Loan Amount" fill="hsl(var(--primary))" />
                 </RechartsBarChart>
@@ -335,7 +335,7 @@ export default function DashboardPage() {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
+                  <Tooltip formatter={(value) => `₹${value.toLocaleString()}`} />
                   <Legend />
                   <Bar dataKey="Loan Amount" fill="hsl(var(--primary))" />
                 </RechartsBarChart>
@@ -404,7 +404,7 @@ export default function DashboardPage() {
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.debtorName}</TableCell>
                     <TableCell>{p.area}</TableCell>
-                    <TableCell className="text-right">${p.amount.toFixed(2)}</TableCell>
+                    <TableCell className="text-right">₹{p.amount.toFixed(2)}</TableCell>
                     <TableCell>{format(p.date, 'PP')}</TableCell>
                     <TableCell>{p.method}</TableCell>
                   </TableRow>

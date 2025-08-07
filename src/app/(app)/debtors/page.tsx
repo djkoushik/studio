@@ -122,7 +122,7 @@ export default function DebtorsPage() {
                     <TableCell className="font-medium">{debtor.name}</TableCell>
                     <TableCell>{debtor.email}</TableCell>
                     <TableCell>{debtor.area}</TableCell>
-                    <TableCell className="text-right">${debtor.debtAmount.toFixed(2)}</TableCell>
+                    <TableCell className="text-right">₹{debtor.debtAmount.toFixed(2)}</TableCell>
                     <TableCell>
                       <AlertDialog>
                         <DropdownMenu>
