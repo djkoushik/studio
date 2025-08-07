@@ -2,12 +2,14 @@
 'use client';
 
 import * as React from 'react';
-import { PlusCircle, FileUp, FileDown, Filter, Calendar as CalendarIcon } from 'lucide-react';
+import { PlusCircle, FileUp, FileDown, Filter, Calendar as CalendarIcon, TrendingUp, Users, DollarSign, BarChart } from 'lucide-react';
 import type { DateRange } from 'react-day-picker';
 import { format } from 'date-fns';
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Bar, BarChart as RechartsBarChart, CartesianGrid, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -83,6 +85,35 @@ export default function DashboardPage() {
       method: "Cash",
     },
   });
+  
+   const summaryStats = React.useMemo(() => {
+    const totalLoaned = mockDebtors.reduce((acc, d) => acc + d.debtAmount, 0);
+    const totalCollected = mockPayments.reduce((acc, p) => acc + p.amount, 0);
+    const totalBalance = totalLoaned - totalCollected;
+    const totalDebtors = mockDebtors.length;
+    return { totalLoaned, totalCollected, totalBalance, totalDebtors };
+  }, []);
+
+  const areaWiseLoanData = React.useMemo(() => {
+    const data: { [key: string]: number } = {};
+    mockDebtors.forEach(d => {
+      if (!data[d.area]) data[d.area] = 0;
+      data[d.area] += d.debtAmount;
+    });
+    return Object.entries(data).map(([area, totalLoan]) => ({ area, "Loan Amount": totalLoan }));
+  }, []);
+  
+  const monthlyLoanData = React.useMemo(() => {
+    const data: { [key: string]: number } = {};
+    mockDebtors.forEach(d => {
+      const monthYear = format(d.startDate, 'MMM yyyy');
+      if (!data[monthYear]) data[monthYear] = 0;
+      data[monthYear] += d.debtAmount;
+    });
+     // To ensure chronological order, sort keys before mapping
+    const sortedMonths = Object.keys(data).sort((a,b) => new Date(a).getTime() - new Date(b).getTime());
+    return sortedMonths.map(monthYear => ({ month: monthYear, "Loan Amount": data[monthYear] }));
+  }, []);
 
   const onSubmit = (values: PaymentFormValues) => {
     const debtor = mockDebtors.find(d => d.id === values.debtorId);
@@ -230,6 +261,89 @@ export default function DashboardPage() {
           </Dialog>
         </div>
       </div>
+      
+       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Loaned</CardTitle>
+            <DollarSign className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">${summaryStats.totalLoaned.toLocaleString()}</div>
+            <p className="text-xs text-muted-foreground">Total amount given as loans</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Total Collected</CardTitle>
+            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">${summaryStats.totalCollected.toLocaleString()}</div>
+            <p className="text-xs text-muted-foreground">Total amount collected from debtors</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Outstanding Balance</CardTitle>
+            <DollarSign className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">${summaryStats.totalBalance.toLocaleString()}</div>
+             <p className="text-xs text-muted-foreground">Remaining amount to be collected</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Active Debtors</CardTitle>
+            <Users className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{summaryStats.totalDebtors}</div>
+            <p className="text-xs text-muted-foreground">Total number of active debtors</p>
+          </CardContent>
+        </Card>
+      </div>
+
+       <div className="grid gap-4 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Area-wise Loan Amount</CardTitle>
+              <CardDescription>Total loan amount distributed across different areas.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <RechartsBarChart data={areaWiseLoanData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="area" />
+                  <YAxis />
+                  <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
+                  <Legend />
+                  <Bar dataKey="Loan Amount" fill="hsl(var(--primary))" />
+                </RechartsBarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Month-on-Month Loan Amount</CardTitle>
+              <CardDescription>Total loan amount disbursed each month.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <RechartsBarChart data={monthlyLoanData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip formatter={(value) => `$${value.toLocaleString()}`} />
+                  <Legend />
+                  <Bar dataKey="Loan Amount" fill="hsl(var(--primary))" />
+                </RechartsBarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+      </div>
+
 
       <Card>
         <CardHeader>
