@@ -24,7 +24,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { mockDebtors, mockPayments } from '@/lib/data';
 import type { Debtor, Payment } from '@/lib/types';
-import { subDays, isSameDay } from 'date-fns';
+import { subDays, isSameDay, format } from 'date-fns';
 
 type DailyCollectionState = {
   [debtorId: string]: string; // Use string to handle input values
@@ -37,6 +37,11 @@ export default function DailyCollectionPage() {
   const { toast } = useToast();
 
   const areas = React.useMemo(() => [...new Set(mockDebtors.map(d => d.area))], []);
+  
+  const lastThreeDays = React.useMemo(() => {
+      const today = new Date();
+      return [subDays(today, 1), subDays(today, 2), subDays(today, 3)];
+  }, []);
 
   const handleCollectionChange = (debtorId: string, amount: string) => {
     // Allow only numbers and a single decimal point
@@ -88,24 +93,25 @@ export default function DailyCollectionPage() {
   }, [areaFilter, namePhoneFilter]);
 
   const debtorData = React.useMemo(() => {
-    const yesterday = subDays(new Date(), 1);
-
     return filteredDebtors.map(debtor => {
       const payments = mockPayments.filter(p => p.debtorId === debtor.id);
       const totalPaid = payments.reduce((sum, p) => sum + p.amount, 0);
       const balance = debtor.debtAmount - totalPaid;
       
-      const previousDayPaidAmount = payments
-        .filter(p => isSameDay(p.date, yesterday))
-        .reduce((sum, p) => sum + p.amount, 0);
+      const previousPayments = lastThreeDays.map(day => ({
+          date: day,
+          amount: payments
+            .filter(p => isSameDay(p.date, day))
+            .reduce((sum, p) => sum + p.amount, 0),
+      }));
 
       return {
         ...debtor,
         balance,
-        previousDayPaidAmount,
+        previousPayments,
       };
     });
-  }, [filteredDebtors]);
+  }, [filteredDebtors, lastThreeDays]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -149,48 +155,59 @@ export default function DailyCollectionPage() {
           <CardDescription>Record the amounts collected from each debtor for today.</CardDescription>
         </CardHeader>
         <CardContent>
-           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Area</TableHead>
-                <TableHead className="text-right">Debt Amount</TableHead>
-                <TableHead className="text-right">Balance</TableHead>
-                <TableHead className="text-right">Prev. Day Paid</TableHead>
-                <TableHead className="w-[150px] text-right">Today's Collection</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {debtorData.length > 0 ? (
-                debtorData.map((debtor) => (
-                  <TableRow key={debtor.id}>
-                    <TableCell className="font-medium">{debtor.name}</TableCell>
-                    <TableCell>{debtor.area}</TableCell>
-                    <TableCell className="text-right">${debtor.debtAmount.toFixed(2)}</TableCell>
-                    <TableCell className="text-right">${debtor.balance.toFixed(2)}</TableCell>
-                    <TableCell className="text-right">${debtor.previousDayPaidAmount.toFixed(2)}</TableCell>
-                    <TableCell className="text-right">
-                       <Input
-                          type="text"
-                          placeholder="0.00"
-                          className="text-right"
-                          value={dailyCollections[debtor.id] || ''}
-                          onChange={(e) => handleCollectionChange(debtor.id, e.target.value)}
-                        />
+           <div className="overflow-x-auto">
+             <Table className="min-w-max">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Phone</TableHead>
+                  <TableHead>Area</TableHead>
+                  <TableHead>Start Date</TableHead>
+                  <TableHead className="text-right">Debt Amount</TableHead>
+                  <TableHead className="text-right">Balance</TableHead>
+                  {lastThreeDays.map(day => (
+                      <TableHead key={day.toISOString()} className="text-right">{format(day, 'MMM d')}</TableHead>
+                  ))}
+                  <TableHead className="w-[150px] text-right">Today's Collection</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {debtorData.length > 0 ? (
+                  debtorData.map((debtor) => (
+                    <TableRow key={debtor.id}>
+                      <TableCell className="font-medium">{debtor.name}</TableCell>
+                      <TableCell>{debtor.phone}</TableCell>
+                      <TableCell>{debtor.area}</TableCell>
+                      <TableCell>{format(debtor.startDate, 'PP')}</TableCell>
+                      <TableCell className="text-right">${debtor.debtAmount.toFixed(2)}</TableCell>
+                      <TableCell className="text-right">${debtor.balance.toFixed(2)}</TableCell>
+                       {debtor.previousPayments.map(p => (
+                         <TableCell key={p.date.toISOString()} className="text-right">${p.amount.toFixed(2)}</TableCell>
+                      ))}
+                      <TableCell className="text-right">
+                         <Input
+                            type="text"
+                            placeholder="0.00"
+                            className="text-right"
+                            value={dailyCollections[debtor.id] || ''}
+                            onChange={(e) => handleCollectionChange(debtor.id, e.target.value)}
+                          />
+                      </TableCell>
+                    </TableRow>
+                  ))
+                ) : (
+                  <TableRow>
+                    <TableCell colSpan={11} className="text-center h-24">
+                      No debtors found for the selected filters.
                     </TableCell>
                   </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={6} className="text-center">
-                    No debtors found for the selected filters.
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
+                )}
+              </TableBody>
+            </Table>
+           </div>
         </CardContent>
       </Card>
     </div>
   );
 }
+
