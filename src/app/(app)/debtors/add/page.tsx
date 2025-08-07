@@ -35,11 +35,11 @@ const debtorSchema = z.object({
   phone: z.string().min(10, "Please enter a valid phone number."),
   area: z.string().min(2, "Area must be at least 2 characters.").regex(/^[a-zA-Z0-9\s]+$/, "Area can only contain letters, numbers, and spaces."),
   gender: z.enum(['Male', 'Female', 'Other'], { required_error: 'Please select a gender.' }),
-  debtAmount: z.coerce.number({invalid_type_error: "Debt amount must be a number."}).min(0, "Debt amount must be a positive number."),
-  dailyPay: z.coerce.number({invalid_type_error: "Daily pay must be a number."}).min(0, "Daily pay must be a positive number."),
+  debtAmount: z.coerce.number({invalid_type_error: "Debt amount must be a number."}).min(0.01, "Debt amount must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
+  dailyPay: z.coerce.number({invalid_type_error: "Daily pay must be a number."}).min(0.01, "Daily pay must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
   startDate: z.date({ required_error: 'A start date is required.' }),
   endDate: z.date({ required_error: 'An end date is required.' }),
-  guarantorName: z.string().regex(/^[a-zA-Z\s]*$/, "Guarantor Name can only contain letters and spaces.").optional(),
+  guarantorName: z.string().regex(/^[a-zA-Z\s]*$/, "Guarantor Name can only contain letters and spaces.").optional().or(z.literal('')),
   guarantorPhone: z.string().optional(),
 }).refine(data => data.endDate > data.startDate, {
   message: "End date must be after start date.",
@@ -54,13 +54,12 @@ export default function AddDebtorPage() {
 
   const form = useForm<DebtorFormValues>({
     resolver: zodResolver(debtorSchema),
+    mode: 'onBlur',
     defaultValues: {
       name: '',
       email: '',
       phone: '',
       area: '',
-      debtAmount: 0,
-      dailyPay: 0,
       guarantorName: '',
       guarantorPhone: '',
     }
