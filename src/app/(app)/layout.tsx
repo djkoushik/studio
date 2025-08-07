@@ -8,7 +8,7 @@ import {
   CircleDollarSign,
   LayoutDashboard,
   LogOut,
-  Settings,
+  User,
   Users,
   PanelLeft,
   UserPlus,
@@ -104,10 +104,12 @@ function AppSidebar() {
           <DropdownMenuContent side="right" align="start" className="w-56">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
-            </DropdownMenuItem>
+            <Link href="/profile">
+              <DropdownMenuItem>
+                <User className="mr-2 h-4 w-4" />
+                <span>Profile</span>
+              </DropdownMenuItem>
+            </Link>
             <DropdownMenuSeparator />
             <Link href="/">
               <DropdownMenuItem>
