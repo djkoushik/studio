@@ -41,7 +41,7 @@ export default function BusinessNameTicker({ businessName }: { businessName: str
                 return (
                     <CarouselItem key={index} className="pl-4 basis-auto">
                         <div className="p-2">
-                            <span className={`text-sm ${style}`}>{businessName}</span>
+                            <span className={`text-lg ${style}`}>{businessName}</span>
                         </div>
                     </CarouselItem>
                 )
