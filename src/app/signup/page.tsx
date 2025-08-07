@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CircleDollarSign } from 'lucide-react';
+import { IndianRupee } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,7 +24,7 @@ export default function SignupPage() {
       <Card className="w-full max-w-sm shadow-2xl">
         <CardHeader className="text-center">
            <div className="mb-4 flex justify-center">
-            <CircleDollarSign className="h-12 w-12 text-primary" />
+            <IndianRupee className="h-12 w-12 text-primary" />
           </div>
           <CardTitle className="text-3xl font-bold">Create an Account</CardTitle>
           <CardDescription>Join FinanceFlow to manage your collections.</CardDescription>

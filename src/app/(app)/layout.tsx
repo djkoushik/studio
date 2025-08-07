@@ -5,7 +5,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  CircleDollarSign,
+  IndianRupee,
   LayoutDashboard,
   LogOut,
   User,
@@ -55,7 +55,7 @@ function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <CircleDollarSign className="h-8 w-8 text-primary" />
+          <IndianRupee className="h-8 w-8 text-primary" />
           <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">
             FinanceFlow
           </span>
