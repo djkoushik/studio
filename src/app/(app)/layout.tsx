@@ -73,6 +73,9 @@ function AppSidebar() {
                 onClick={() => {
                   if (isMobile) toggleSidebar();
                 }}
+                className={cn(
+                    {'relative before:absolute before:inset-[-2px] before:z-[-1] before:animate-spin-slow before:rounded-lg before:[background:conic-gradient(from_90deg_at_50%_50%,hsl(var(--primary))_0%,hsl(var(--chart-2))_50%,hsl(var(--primary))_100%)]': pathname === item.href}
+                )}
               >
                 <Link href={item.href}>
                   <item.icon />
