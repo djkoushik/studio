@@ -39,6 +39,8 @@ const debtorSchema = z.object({
   dailyPay: z.coerce.number().min(0, "Daily pay must be a positive number."),
   startDate: z.date({ required_error: 'A start date is required.' }),
   endDate: z.date({ required_error: 'An end date is required.' }),
+  guarantorName: z.string().optional(),
+  guarantorPhone: z.string().optional(),
 }).refine(data => data.endDate > data.startDate, {
   message: "End date must be after start date.",
   path: ["endDate"], 
@@ -59,6 +61,8 @@ export default function AddDebtorPage() {
       area: '',
       debtAmount: 0,
       dailyPay: 0,
+      guarantorName: '',
+      guarantorPhone: '',
     }
   });
 
@@ -91,6 +95,12 @@ export default function AddDebtorPage() {
                 )} />
                 <FormField control={form.control} name="phone" render={({ field }) => (
                   <FormItem><FormLabel>Phone</FormLabel><FormControl><Input type="tel" {...field} placeholder="123-456-7890" /></FormControl><FormMessage /></FormItem>
+                )} />
+                 <FormField control={form.control} name="guarantorName" render={({ field }) => (
+                  <FormItem><FormLabel>Guarantor Name</FormLabel><FormControl><Input {...field} placeholder="Jane Smith" /></FormControl><FormMessage /></FormItem>
+                )} />
+                 <FormField control={form.control} name="guarantorPhone" render={({ field }) => (
+                  <FormItem><FormLabel>Guarantor Phone</FormLabel><FormControl><Input type="tel" {...field} placeholder="098-765-4321" /></FormControl><FormMessage /></FormItem>
                 )} />
                 <FormField control={form.control} name="area" render={({ field }) => (
                   <FormItem><FormLabel>Area</FormLabel><FormControl><Input {...field} placeholder="Downtown" /></FormControl><FormMessage /></FormItem>

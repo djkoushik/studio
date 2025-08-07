@@ -9,6 +9,8 @@ export type Debtor = {
   dailyPay: number;
   startDate: Date;
   endDate: Date;
+  guarantorName?: string;
+  guarantorPhone?: string;
 };
 
 export type Payment = {
