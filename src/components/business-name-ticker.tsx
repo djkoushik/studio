@@ -25,14 +25,14 @@ export default function BusinessNameTicker({ businessName }: { businessName: str
   );
 
   return (
-    <div className="bg-muted/50 border-b">
+    <div className="overflow-hidden">
         <Carousel
         opts={{
             align: 'start',
             loop: true,
         }}
         plugins={[plugin.current]}
-        className="w-full"
+        className="w-full max-w-xs sm:max-w-sm md:max-w-md"
         >
         <CarouselContent className="-ml-2">
             {Array.from({ length: 12 }).map((_, index) => {
