@@ -32,7 +32,7 @@ import { Calendar } from '@/components/ui/calendar';
 const debtorSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters.").regex(/^[a-zA-Z\s]+$/, "Name can only contain letters and spaces."),
   email: z.string().email("Please enter a valid email."),
-  phone: z.string().min(10, "Please enter a valid phone number."),
+  phone: z.string().min(10, "Please enter a valid phone number.").regex(/^[0-9-]+$/, "Phone can only contain numbers and hyphens."),
   area: z.string().min(2, "Area must be at least 2 characters.").regex(/^[a-zA-Z0-9\s]+$/, "Area can only contain letters, numbers, and spaces."),
   gender: z.enum(['Male', 'Female', 'Other'], { required_error: 'Please select a gender.' }),
   debtAmount: z.coerce.number({invalid_type_error: "Debt amount must be a number."}).min(0.01, "Debt amount must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
@@ -40,7 +40,7 @@ const debtorSchema = z.object({
   startDate: z.date({ required_error: 'A start date is required.' }),
   endDate: z.date({ required_error: 'An end date is required.' }),
   guarantorName: z.string().regex(/^[a-zA-Z\s]*$/, "Guarantor Name can only contain letters and spaces.").optional().or(z.literal('')),
-  guarantorPhone: z.string().optional(),
+  guarantorPhone: z.string().regex(/^[0-9-]*$/, "Guarantor Phone can only contain numbers and hyphens.").optional().or(z.literal('')),
 }).refine(data => data.endDate > data.startDate, {
   message: "End date must be after start date.",
   path: ["endDate"], 
