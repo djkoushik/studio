@@ -17,6 +17,10 @@ const styles = [
   'tracking-widest uppercase',
   'font-serif text-destructive',
   'font-mono',
+  'bg-primary text-primary-foreground rounded-md px-2',
+  'ring-2 ring-destructive rounded-sm px-1',
+  'font-black tracking-tighter',
+  'line-through decoration-primary',
 ];
 
 export default function BusinessNameTicker({ businessName }: { businessName: string }) {
@@ -35,7 +39,7 @@ export default function BusinessNameTicker({ businessName }: { businessName: str
         className="w-full max-w-xs sm:max-w-sm md:max-w-md"
         >
         <CarouselContent className="-ml-2">
-            {Array.from({ length: 12 }).map((_, index) => {
+            {Array.from({ length: 20 }).map((_, index) => {
                 // Cycle through the styles
                 const style = styles[index % styles.length];
                 return (
