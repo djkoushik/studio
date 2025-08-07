@@ -25,6 +25,7 @@ import { useToast } from '@/hooks/use-toast';
 import { mockDebtors, mockPayments } from '@/lib/data';
 import type { Debtor, Payment } from '@/lib/types';
 import { subDays, isSameDay, format, differenceInDays } from 'date-fns';
+import { cn } from '@/lib/utils';
 
 type DailyCollectionState = {
   [debtorId: string]: string; // Use string to handle input values
@@ -177,7 +178,9 @@ export default function DailyCollectionPage() {
               <TableBody>
                 {debtorData.length > 0 ? (
                   debtorData.map((debtor) => (
-                    <TableRow key={debtor.id}>
+                    <TableRow key={debtor.id} className={cn(
+                      {'bg-red-100 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/30': debtor.loanDays >= 100}
+                    )}>
                       <TableCell className="font-medium">{debtor.name}</TableCell>
                       <TableCell>{debtor.phone}</TableCell>
                       <TableCell>{debtor.area}</TableCell>
