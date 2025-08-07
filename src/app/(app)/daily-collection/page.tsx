@@ -24,7 +24,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import { mockDebtors, mockPayments } from '@/lib/data';
 import type { Debtor, Payment } from '@/lib/types';
-import { subDays, isSameDay, format } from 'date-fns';
+import { subDays, isSameDay, format, differenceInDays } from 'date-fns';
 
 type DailyCollectionState = {
   [debtorId: string]: string; // Use string to handle input values
@@ -97,6 +97,7 @@ export default function DailyCollectionPage() {
       const payments = mockPayments.filter(p => p.debtorId === debtor.id);
       const totalPaid = payments.reduce((sum, p) => sum + p.amount, 0);
       const balance = debtor.debtAmount - totalPaid;
+      const loanDays = differenceInDays(new Date(), debtor.startDate);
       
       const previousPayments = lastThreeDays.map(day => ({
           date: day,
@@ -108,6 +109,7 @@ export default function DailyCollectionPage() {
       return {
         ...debtor,
         balance,
+        loanDays,
         previousPayments,
       };
     });
@@ -163,7 +165,8 @@ export default function DailyCollectionPage() {
                   <TableHead>Phone</TableHead>
                   <TableHead>Area</TableHead>
                   <TableHead>Start Date</TableHead>
-                  <TableHead className="text-right">Debt Amount</TableHead>
+                  <TableHead>Loan Days</TableHead>
+                  <TableHead className="text-right">Loan Amount</TableHead>
                   <TableHead className="text-right">Balance</TableHead>
                   {lastThreeDays.map(day => (
                       <TableHead key={day.toISOString()} className="text-right">{format(day, 'MMM d')}</TableHead>
@@ -179,6 +182,7 @@ export default function DailyCollectionPage() {
                       <TableCell>{debtor.phone}</TableCell>
                       <TableCell>{debtor.area}</TableCell>
                       <TableCell>{format(debtor.startDate, 'PP')}</TableCell>
+                      <TableCell>{debtor.loanDays}</TableCell>
                       <TableCell className="text-right">${debtor.debtAmount.toFixed(2)}</TableCell>
                       <TableCell className="text-right">${debtor.balance.toFixed(2)}</TableCell>
                        {debtor.previousPayments.map(p => (
@@ -197,7 +201,7 @@ export default function DailyCollectionPage() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={11} className="text-center h-24">
+                    <TableCell colSpan={12} className="text-center h-24">
                       No debtors found for the selected filters.
                     </TableCell>
                   </TableRow>
@@ -210,4 +214,3 @@ export default function DailyCollectionPage() {
     </div>
   );
 }
-
