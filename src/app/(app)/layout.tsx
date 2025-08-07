@@ -39,6 +39,7 @@ import {
   SidebarInset,
   useSidebar,
 } from '@/components/ui/sidebar';
+import BusinessNameTicker from '@/components/business-name-ticker';
 
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -142,6 +143,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </DropdownMenu>
            </div>
         </header>
+        <BusinessNameTicker businessName="FinanceFlow Inc." />
         <main className="flex-1 p-4 sm:p-6">{children}</main>
       </SidebarInset>
     </SidebarProvider>
