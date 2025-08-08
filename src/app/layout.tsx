@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'FinanceFlow',
   description: 'Manage your debtors and collections with ease.',
+  manifest: '/manifest.json'
 };
 
 export default function RootLayout({
