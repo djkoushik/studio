@@ -34,7 +34,7 @@ const debtorSchema = z.object({
   phone: z.string().min(10, "Please enter a valid phone number.").regex(/^[0-9-]+$/, "Phone can only contain numbers and hyphens."),
   area: z.string().min(2, "Area must be at least 2 characters.").regex(/^[a-zA-Z0-9\s]+$/, "Area can only contain letters, numbers, and spaces."),
   gender: z.enum(['Male', 'Female', 'Other'], { required_error: 'Please select a gender.' }),
-  debtAmount: z.coerce.number({invalid_type_error: "Debt amount must be a number."}).min(0.01, "Debt amount must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
+  loanAmount: z.coerce.number({invalid_type_error: "Loan amount must be a number."}).min(0.01, "Loan amount must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
   dailyPay: z.coerce.number({invalid_type_error: "Daily pay must be a number."}).min(0.01, "Daily pay must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
   startDate: z.date({ required_error: 'A start date is required.' }),
   endDate: z.date({ required_error: 'An end date is required.' }),
@@ -130,8 +130,8 @@ export default function AddDebtorPage() {
                             </FormItem>
                         )}
                         />
-                    <FormField control={form.control} name="debtAmount" render={({ field }) => (
-                    <FormItem><FormLabel>Debt Amount</FormLabel><FormControl><Input type="number" {...field} placeholder="1000.00" /></FormControl><FormMessage /></FormItem>
+                    <FormField control={form.control} name="loanAmount" render={({ field }) => (
+                    <FormItem><FormLabel>Loan Amount</FormLabel><FormControl><Input type="number" {...field} placeholder="1000.00" /></FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={form.control} name="dailyPay" render={({ field }) => (
                     <FormItem><FormLabel>Daily Pay</FormLabel><FormControl><Input type="number" {...field} placeholder="50.00" /></FormControl><FormMessage /></FormItem>

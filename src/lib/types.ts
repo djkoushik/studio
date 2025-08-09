@@ -4,7 +4,7 @@ export type Debtor = {
   phone: string;
   area: string;
   gender: 'Male' | 'Female' | 'Other';
-  debtAmount: number;
+  loanAmount: number;
   dailyPay: number;
   startDate: Date;
   endDate: Date;

@@ -87,7 +87,7 @@ export default function DashboardPage() {
   });
   
    const summaryStats = React.useMemo(() => {
-    const totalLoaned = mockDebtors.reduce((acc, d) => acc + d.debtAmount, 0);
+    const totalLoaned = mockDebtors.reduce((acc, d) => acc + d.loanAmount, 0);
     const totalCollected = mockPayments.reduce((acc, p) => acc + p.amount, 0);
     const totalBalance = totalLoaned - totalCollected;
     const totalDebtors = mockDebtors.length;
@@ -98,7 +98,7 @@ export default function DashboardPage() {
     const data: { [key: string]: number } = {};
     mockDebtors.forEach(d => {
       if (!data[d.area]) data[d.area] = 0;
-      data[d.area] += d.debtAmount;
+      data[d.area] += d.loanAmount;
     });
     return Object.entries(data).map(([area, totalLoan]) => ({ area, "Loan Amount": totalLoan }));
   }, []);
@@ -108,7 +108,7 @@ export default function DashboardPage() {
     mockDebtors.forEach(d => {
       const monthYear = format(d.startDate, 'MMM yyyy');
       if (!data[monthYear]) data[monthYear] = 0;
-      data[monthYear] += d.debtAmount;
+      data[monthYear] += d.loanAmount;
     });
      // To ensure chronological order, sort keys before mapping
     const sortedMonths = Object.keys(data).sort((a,b) => new Date(a).getTime() - new Date(b).getTime());

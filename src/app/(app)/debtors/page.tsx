@@ -109,7 +109,7 @@ export default function DebtorsPage() {
                 <TableHead>Name</TableHead>
                 <TableHead>Phone</TableHead>
                 <TableHead>Area</TableHead>
-                <TableHead className="text-right">Debt Amount</TableHead>
+                <TableHead className="text-right">Loan Amount</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -122,7 +122,7 @@ export default function DebtorsPage() {
                     <TableCell className="font-medium">{debtor.name}</TableCell>
                     <TableCell>{debtor.phone}</TableCell>
                     <TableCell>{debtor.area}</TableCell>
-                    <TableCell className="text-right">₹{debtor.debtAmount.toFixed(2)}</TableCell>
+                    <TableCell className="text-right">₹{debtor.loanAmount.toFixed(2)}</TableCell>
                     <TableCell>
                       <AlertDialog>
                         <DropdownMenu>
