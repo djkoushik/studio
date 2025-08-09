@@ -31,7 +31,6 @@ import { Calendar } from '@/components/ui/calendar';
 
 const debtorSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters.").regex(/^[a-zA-Z\s]+$/, "Name can only contain letters and spaces."),
-  email: z.string().email("Please enter a valid email."),
   phone: z.string().min(10, "Please enter a valid phone number.").regex(/^[0-9-]+$/, "Phone can only contain numbers and hyphens."),
   area: z.string().min(2, "Area must be at least 2 characters.").regex(/^[a-zA-Z0-9\s]+$/, "Area can only contain letters, numbers, and spaces."),
   gender: z.enum(['Male', 'Female', 'Other'], { required_error: 'Please select a gender.' }),
@@ -57,7 +56,6 @@ export default function AddDebtorPage() {
     mode: 'onBlur',
     defaultValues: {
       name: '',
-      email: '',
       phone: '',
       area: '',
       guarantorName: '',
@@ -89,9 +87,6 @@ export default function AddDebtorPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <FormField control={form.control} name="name" render={({ field }) => (
                     <FormItem><FormLabel>Name</FormLabel><FormControl><Input {...field} placeholder="John Doe" /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="email" render={({ field }) => (
-                    <FormItem><FormLabel>Email</FormLabel><FormControl><Input type="email" {...field} placeholder="john.d@example.com" /></FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField control={form.control} name="phone" render={({ field }) => (
                     <FormItem><FormLabel>Phone</FormLabel><FormControl><Input type="tel" {...field} placeholder="123-456-7890" /></FormControl><FormMessage /></FormItem>

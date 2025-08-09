@@ -107,7 +107,7 @@ export default function DebtorsPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
-                <TableHead>Email</TableHead>
+                <TableHead>Phone</TableHead>
                 <TableHead>Area</TableHead>
                 <TableHead className="text-right">Debt Amount</TableHead>
                 <TableHead>
@@ -120,7 +120,7 @@ export default function DebtorsPage() {
                 filteredDebtors.map((debtor) => (
                   <TableRow key={debtor.id}>
                     <TableCell className="font-medium">{debtor.name}</TableCell>
-                    <TableCell>{debtor.email}</TableCell>
+                    <TableCell>{debtor.phone}</TableCell>
                     <TableCell>{debtor.area}</TableCell>
                     <TableCell className="text-right">₹{debtor.debtAmount.toFixed(2)}</TableCell>
                     <TableCell>

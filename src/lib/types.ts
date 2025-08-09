@@ -1,7 +1,6 @@
 export type Debtor = {
   id: string;
   name: string;
-  email: string;
   phone: string;
   area: string;
   gender: 'Male' | 'Female' | 'Other';
