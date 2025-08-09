@@ -34,8 +34,8 @@ const debtorSchema = z.object({
   phone: z.string().min(1, "Phone is required.").regex(/^[0-9-]+$/, "Phone can only contain numbers and hyphens."),
   area: z.string().min(1, "Area is required."),
   gender: z.enum(['Male', 'Female', 'Other'], { required_error: 'Please select a gender.' }),
-  loanAmount: z.coerce.number({required_error: "Loan Amount is required.", invalid_type_error: "Loan amount must be a number."}).min(0.01, "Loan amount must be a positive number."),
-  dailyPay: z.coerce.number({required_error: "Daily Pay is required.", invalid_type_error: "Daily pay must be a number."}).min(0.01, "Daily pay must be a positive number."),
+  loanAmount: z.coerce.number({required_error: "Loan Amount is required.", invalid_type_error: "Loan amount must be a number."}).positive("Loan amount must be a positive number."),
+  dailyPay: z.coerce.number({required_error: "Daily Pay is required.", invalid_type_error: "Daily pay must be a number."}).positive("Daily pay must be a positive number."),
   startDate: z.date({ required_error: 'A start date is required.' }),
   endDate: z.date({ required_error: 'An end date is required.' }),
   guarantorName: z.string().optional(),
@@ -158,7 +158,7 @@ export default function AddDebtorPage() {
                         <FormItem><FormLabel>Loan Amount</FormLabel><FormControl><Input type="number" {...field} placeholder="1000.00" /></FormControl><FormMessage /></FormItem>
                      )} />
                     <FormField control={form.control} name="dailyPay" render={({ field }) => (
-                    <FormItem><FormLabel>Daily Pay</FormLabel><FormControl><Input type="number" {...field} placeholder="50.00" readOnly /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Daily Pay</FormLabel><FormControl><Input type="number" {...field} placeholder="10.00" readOnly /></FormControl><FormMessage /></FormItem>
                     )} />
                     <FormField
                     control={form.control}
