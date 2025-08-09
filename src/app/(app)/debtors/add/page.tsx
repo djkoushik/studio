@@ -58,6 +58,7 @@ export default function AddDebtorPage() {
       name: '',
       phone: '',
       area: '',
+      gender: undefined,
       loanAmount: 0,
       dailyPay: 0,
       startDate: new Date(),
@@ -68,6 +69,7 @@ export default function AddDebtorPage() {
   });
 
   const startDate = form.watch('startDate');
+  const loanAmount = form.watch('loanAmount');
 
   React.useEffect(() => {
     if (startDate) {
@@ -75,6 +77,15 @@ export default function AddDebtorPage() {
       form.setValue('endDate', newEndDate, { shouldValidate: true, shouldDirty: true });
     }
   }, [startDate, form]);
+
+  React.useEffect(() => {
+    if (loanAmount > 0) {
+      const newDailyPay = loanAmount / 100;
+      form.setValue('dailyPay', newDailyPay, { shouldValidate: true, shouldDirty: true });
+    } else {
+        form.setValue('dailyPay', 0);
+    }
+  }, [loanAmount, form]);
 
   const onSubmit = (values: DebtorFormValues) => {
     // In a real app, you would make an API call here.
@@ -143,12 +154,12 @@ export default function AddDebtorPage() {
                             </FormItem>
                         )}
                         />
-                    <FormField control={form.control} name="dailyPay" render={({ field }) => (
-                    <FormItem><FormLabel>Daily Pay</FormLabel><FormControl><Input type="number" {...field} placeholder="50.00" /></FormControl><FormMessage /></FormItem>
-                    )} />
                      <FormField control={form.control} name="loanAmount" render={({ field }) => (
                         <FormItem><FormLabel>Loan Amount</FormLabel><FormControl><Input type="number" {...field} placeholder="1000.00" /></FormControl><FormMessage /></FormItem>
                      )} />
+                    <FormField control={form.control} name="dailyPay" render={({ field }) => (
+                    <FormItem><FormLabel>Daily Pay</FormLabel><FormControl><Input type="number" {...field} placeholder="50.00" readOnly /></FormControl><FormMessage /></FormItem>
+                    )} />
                     <FormField
                     control={form.control}
                     name="startDate"
