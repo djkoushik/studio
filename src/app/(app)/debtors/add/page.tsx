@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { format } from 'date-fns';
+import { addDays, format } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -62,6 +62,15 @@ export default function AddDebtorPage() {
       guarantorPhone: '',
     }
   });
+
+  const startDate = form.watch('startDate');
+
+  React.useEffect(() => {
+    if (startDate) {
+      const newEndDate = addDays(startDate, 100);
+      form.setValue('endDate', newEndDate, { shouldValidate: true, shouldDirty: true });
+    }
+  }, [startDate, form]);
 
   const onSubmit = (values: DebtorFormValues) => {
     // In a real app, you would make an API call here.
@@ -204,6 +213,7 @@ export default function AddDebtorPage() {
                                 mode="single"
                                 selected={field.value}
                                 onSelect={field.onChange}
+                                disabled
                                 initialFocus
                             />
                             </PopoverContent>
