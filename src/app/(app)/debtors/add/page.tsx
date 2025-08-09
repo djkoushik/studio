@@ -30,15 +30,15 @@ import { Calendar } from '@/components/ui/calendar';
 
 
 const debtorSchema = z.object({
-  name: z.string().min(1, "Name is required.").regex(/^[a-zA-Z\s]+$/, "Name can only contain letters and spaces."),
+  name: z.string().min(1, "Name is required."),
   phone: z.string().min(1, "Phone is required.").regex(/^[0-9-]+$/, "Phone can only contain numbers and hyphens."),
-  area: z.string().min(1, "Area is required.").regex(/^[a-zA-Z0-9\s]+$/, "Area can only contain letters, numbers, and spaces."),
+  area: z.string().min(1, "Area is required."),
   gender: z.enum(['Male', 'Female', 'Other'], { required_error: 'Please select a gender.' }),
-  loanAmount: z.coerce.number({required_error: "Loan Amount is required.", invalid_type_error: "Loan amount must be a number."}).min(0.01, "Loan amount must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
-  dailyPay: z.coerce.number({required_error: "Daily Pay is required.", invalid_type_error: "Daily pay must be a number."}).min(0.01, "Daily pay must be a positive number.").refine(val => /^\d+(\.\d{1,2})?$/.test(String(val)), { message: "Invalid number format."}),
+  loanAmount: z.coerce.number({required_error: "Loan Amount is required.", invalid_type_error: "Loan amount must be a number."}).min(0.01, "Loan amount must be a positive number."),
+  dailyPay: z.coerce.number({required_error: "Daily Pay is required.", invalid_type_error: "Daily pay must be a number."}).min(0.01, "Daily pay must be a positive number."),
   startDate: z.date({ required_error: 'A start date is required.' }),
   endDate: z.date({ required_error: 'An end date is required.' }),
-  guarantorName: z.string().regex(/^[a-zA-Z\s]*$/, "Guarantor Name can only contain letters and spaces.").optional().or(z.literal('')),
+  guarantorName: z.string().optional(),
   guarantorPhone: z.string().regex(/^[0-9-]*$/, "Guarantor Phone can only contain numbers and hyphens.").optional().or(z.literal('')),
 }).refine(data => data.endDate > data.startDate, {
   message: "End date must be after start date.",
@@ -58,6 +58,10 @@ export default function AddDebtorPage() {
       name: '',
       phone: '',
       area: '',
+      loanAmount: undefined,
+      dailyPay: undefined,
+      startDate: undefined,
+      endDate: undefined,
       guarantorName: '',
       guarantorPhone: '',
     }
