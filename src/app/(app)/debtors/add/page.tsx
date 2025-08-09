@@ -58,8 +58,8 @@ export default function AddDebtorPage() {
       name: '',
       phone: '',
       area: '',
-      loanAmount: undefined,
-      dailyPay: undefined,
+      loanAmount: 0,
+      dailyPay: 0,
       startDate: new Date(),
       endDate: addDays(new Date(), 100),
       guarantorName: '',
@@ -143,12 +143,12 @@ export default function AddDebtorPage() {
                             </FormItem>
                         )}
                         />
-                    <FormField control={form.control} name="loanAmount" render={({ field }) => (
-                    <FormItem><FormLabel>Loan Amount</FormLabel><FormControl><Input type="number" {...field} placeholder="1000.00" /></FormControl><FormMessage /></FormItem>
-                    )} />
                     <FormField control={form.control} name="dailyPay" render={({ field }) => (
                     <FormItem><FormLabel>Daily Pay</FormLabel><FormControl><Input type="number" {...field} placeholder="50.00" /></FormControl><FormMessage /></FormItem>
                     )} />
+                     <FormField control={form.control} name="loanAmount" render={({ field }) => (
+                        <FormItem><FormLabel>Loan Amount</FormLabel><FormControl><Input type="number" {...field} placeholder="1000.00" /></FormControl><FormMessage /></FormItem>
+                     )} />
                     <FormField
                     control={form.control}
                     name="startDate"
