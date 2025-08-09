@@ -60,8 +60,8 @@ export default function AddDebtorPage() {
       area: '',
       loanAmount: undefined,
       dailyPay: undefined,
-      startDate: undefined,
-      endDate: undefined,
+      startDate: new Date(),
+      endDate: addDays(new Date(), 100),
       guarantorName: '',
       guarantorPhone: '',
     }
