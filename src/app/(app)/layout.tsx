@@ -94,11 +94,7 @@ function AppSidebar() {
 }
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  const router = usePathname();
-  if (router === '/') {
-    return null;
-  }
-
+ 
   return (
     <SidebarProvider>
       <AppSidebar />
